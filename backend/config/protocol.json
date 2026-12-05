@@ -1,0 +1,24 @@
+{
+  "status": "ILLUSTRATIVE_PLACEHOLDER",
+  "note": "These thresholds are placeholders so the prototype runs end to end. Replace them with the supplied HC-01 rubric or a clinician-approved protocol before any real use. Level 1 = most urgent, level 5 = least urgent.",
+  "vital_rules": [
+    {"id": "V1", "field": "spo2",        "op": "<",  "value": 90,   "level": 1, "flag": "SpO2 below 90%"},
+    {"id": "V2", "field": "systolic_bp", "op": "<",  "value": 90,   "level": 1, "flag": "Systolic BP below 90 mmHg"},
+    {"id": "V3", "field": "heart_rate",  "op": ">",  "value": 140,  "level": 2, "flag": "Heart rate above 140 bpm"},
+    {"id": "V4", "field": "heart_rate",  "op": "<",  "value": 40,   "level": 2, "flag": "Heart rate below 40 bpm"},
+    {"id": "V5", "field": "resp_rate",   "op": ">",  "value": 30,   "level": 2, "flag": "Respiratory rate above 30/min"},
+    {"id": "V6", "field": "resp_rate",   "op": "<",  "value": 8,    "level": 1, "flag": "Respiratory rate below 8/min"},
+    {"id": "V7", "field": "temp_c",      "op": ">=", "value": 40.0, "level": 2, "flag": "Temperature 40 C or above"}
+  ],
+  "complaint_red_flags": [
+    {"id": "K1", "terms": ["chest pain", "seene mein dard", "chhati mein dard", "chest dard"], "level": 2, "department": "Cardiology", "flag": "Chest pain"},
+    {"id": "K2", "terms": ["breathless", "short of breath", "saans phoolna", "saans nahi", "difficulty breathing"], "level": 2, "department": "Emergency", "flag": "Breathing difficulty"},
+    {"id": "K3", "terms": ["unconscious", "behosh", "not responding", "seizure", "daura"], "level": 1, "department": "Emergency", "flag": "Altered consciousness / seizure"},
+    {"id": "K4", "terms": ["heavy bleeding", "bleeding", "khoon beh", "vomiting blood", "khoon ki ulti"], "level": 2, "department": "Emergency", "flag": "Bleeding"},
+    {"id": "K5", "terms": ["slurred speech", "face droop", "one side weakness", "lakwa"], "level": 1, "department": "Neurology", "flag": "Stroke warning signs"}
+  ],
+  "model": {
+    "abstain_below": 0.45,
+    "conflict_gap": 2
+  }
+}
